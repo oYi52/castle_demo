@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霍亨索倫堡 - 德國最壯麗的城堡之一</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            scroll-behavior: smooth;
+        }
+
+        .history-bg {
+            background-color: #f8f5f2;
+        }
+
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Fade-in animation for scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom styled list for transportation */
+        .transport-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .transport-list li::before {
+            content: '\f111'; /* FontAwesome circle */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            color: #eab308; /* Tailwind yellow-500 */
+            font-size: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800 bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-white text-2xl font-bold font-['Playfair_Display'] tracking-wider" id="nav-brand">Burg Hohenzollern</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#history" class="text-white hover:text-yellow-400 px-3 py-2 text-sm font-medium transition-colors" id="nav-link-1">歷史淵源</a>
+                    <a href="#gallery" class="text-white hover:text-yellow-400 px-3 py-2 text-sm font-medium transition-colors" id="nav-link-2">絕美風景</a>
+                    <a href="#transport" class="text-white hover:text-yellow-400 px-3 py-2 text-sm font-medium transition-colors" id="nav-link-3">交通指南</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 backdrop-blur-sm absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#history" class="text-white hover:text-yellow-400 block px-3 py-4 text-base font-medium border-b border-gray-700">歷史淵源</a>
+                <a href="#gallery" class="text-white hover:text-yellow-400 block px-3 py-4 text-base font-medium border-b border-gray-700">絕美風景</a>
+                <a href="#transport" class="text-white hover:text-yellow-400 block px-3 py-4 text-base font-medium">交通指南</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="flex items-center justify-center text-center relative pt-20 h-screen overflow-hidden">
+        
+        <!-- 預留首頁大圖位置：請將下方 src 屬性替換為您的圖片網址或本地路徑 -->
+        <img src="cover.jpg" 
+             alt="霍亨索倫堡背景大圖" 
+             class="absolute inset-0 w-full h-full object-cover z-0">
+             
+        <div class="absolute inset-0 bg-black/30 z-0"></div>
+
+        <div class="z-10 px-4 max-w-4xl relative">
+            <h2 class="text-yellow-400 text-lg md:text-xl font-semibold tracking-[0.2em] mb-4 uppercase">雲端上的童話</h2>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 font-['Playfair_Display'] leading-tight text-shadow-lg shadow-black/50">
+                霍亨索倫堡
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light leading-relaxed">
+                德國三大皇室城堡之一，俯瞰施瓦本汝拉山的壯麗奇景。
+            </p>
+            <a href="#history" class="inline-block bg-transparent border-2 border-white text-white hover:bg-white hover:text-gray-900 font-bold py-3 px-8 rounded-full transition-all duration-300 text-lg">
+                探索歷史
+            </a>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#history" class="text-white opacity-75 hover:opacity-100 transition-opacity">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-24 history-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-yellow-600 font-bold tracking-widest uppercase text-sm">Our Heritage</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2 font-['Playfair_Display']">悠久歷史與皇室傳承</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto mt-6 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in order-2 md:order-1">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">普魯士王國的發源地</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        霍亨索倫堡（Burg Hohenzollern）位於德國南部巴登-符騰堡州，距離斯圖加特約50公里。它不僅是一座城堡，更是統治了普魯士王國和德意志帝國的霍亨索倫家族的發源地。
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        這座城堡的歷史可以追溯到11世紀，但經歷了多次毀壞與重建。目前的城堡是第三次重建的結果，由普魯士國王腓特烈·威廉四世（Friedrich Wilhelm IV）在1850年至1867年間，委託著名建築師弗里德里希·奧古斯特·施蒂勒（Friedrich August Stüler）設計，採用了當時流行的新哥德式風格，旨在重現中世紀騎士城堡的理想樣貌。
+                    </p>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-crown text-yellow-500 mt-1 mr-3 text-lg"></i>
+                            <span><strong class="text-gray-900">首次提及：</strong> 1267年歷史文獻中首次出現城堡的記載。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-hammer text-yellow-500 mt-1 mr-3 text-lg"></i>
+                            <span><strong class="text-gray-900">現今建築：</strong> 建於19世紀中葉的新哥德式建築傑作。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-gem text-yellow-500 mt-1 mr-3 text-lg"></i>
+                            <span><strong class="text-gray-900">珍貴藏品：</strong> 館內藏有普魯士國王皇冠、腓特烈大帝的遺物等珍貴文物。</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="fade-in order-1 md:order-2">
+                    <div class="relative rounded-lg overflow-hidden shadow-2xl h-80 md:h-96">
+                        <!-- AI Generated Vector Image: Exterior -->
+                        <svg viewBox="0 0 800 600" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#bae6fd" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#skyGrad)" />
+                            <circle cx="650" cy="150" r="50" fill="#fde047" opacity="0.9" />
+                            
+                            <!-- Clouds -->
+                            <path d="M 50 250 Q 150 180 250 250 Q 300 200 400 260 Q 250 300 50 250" fill="white" opacity="0.7"/>
+                            <path d="M 450 150 Q 550 100 650 160 Q 750 150 850 200 Q 650 250 450 150" fill="white" opacity="0.5"/>
+                            
+                            <!-- Land -->
+                            <path d="M 0 600 L 250 420 L 550 480 L 800 600 Z" fill="#64748b" />
+                            <path d="M 100 600 L 450 380 L 800 600 Z" fill="#475569" />
+                            
+                            <!-- Castle Architecture -->
+                            <g fill="#1e293b">
+                                <!-- Main Body -->
+                                <rect x="330" y="300" width="140" height="120" />
+                                <!-- Left Tower -->
+                                <rect x="300" y="220" width="45" height="200" />
+                                <polygon points="300,220 322.5,140 345,220" fill="#0f172a" />
+                                <!-- Right Tower -->
+                                <rect x="455" y="190" width="55" height="230" />
+                                <polygon points="455,190 482.5,100 510,190" fill="#0f172a" />
+                                <!-- Center Keep -->
+                                <rect x="375" y="240" width="50" height="80" />
+                                <polygon points="375,240 400,160 425,240" fill="#0f172a" />
+                                
+                                <!-- Windows -->
+                                <rect x="315" y="260" width="15" height="30" fill="#fbbf24" rx="7" />
+                                <rect x="315" y="320" width="15" height="30" fill="#fbbf24" rx="7" />
+                                <rect x="475" y="240" width="15" height="40" fill="#fbbf24" rx="7" />
+                                <rect x="475" y="310" width="15" height="40" fill="#fbbf24" rx="7" />
+                                <rect x="390" y="260" width="20" height="35" fill="#fbbf24" rx="10" />
+                            </g>
+                        </svg>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 pointer-events-none">
+                            <p class="text-white text-sm font-light">新哥德式建築風格的雄偉外觀</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-yellow-600 font-bold tracking-widest uppercase text-sm">Breathtaking Views</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2 font-['Playfair_Display']">四季變幻的絕美風景</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto mt-6 rounded"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto text-lg">
+                    城堡矗立於海拔855公尺的霍亨索倫山頂，享有周圍鄉村的360度全景。無論是雲海繚繞的清晨，還是白雪皚皚的冬日，這裡都美得令人屏息。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item rounded-xl overflow-hidden relative group h-80 fade-in bg-gray-100">
+                    <!-- AI Generated Vector: Castle in Clouds -->
+                    <svg viewBox="0 0 400 300" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="duskGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#be185d" />
+                                <stop offset="50%" stop-color="#f43f5e" />
+                                <stop offset="100%" stop-color="#fde047" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#duskGrad)" />
+                        <!-- Castle Silhouette -->
+                        <g fill="#171717" transform="translate(130, 80)">
+                            <rect x="50" y="50" width="80" height="70" />
+                            <rect x="30" y="20" width="30" height="100" />
+                            <polygon points="30,20 45,-30 60,20" />
+                            <rect x="110" y="10" width="35" height="110" />
+                            <polygon points="110,10 127.5,-40 145,10" />
+                            <rect x="80" y="0" width="25" height="50" />
+                            <polygon points="80,0 92.5,-35 105,0" />
+                        </g>
+                        <!-- Clouds Layer -->
+                        <path d="M-50,300 Q20,180 120,230 T280,200 T450,260 L450,300 Z" fill="#ffffff" opacity="0.95"/>
+                        <path d="M-20,300 Q100,220 200,260 T380,210 T450,300 Z" fill="#f8fafc" opacity="0.85"/>
+                        <path d="M50,300 Q150,240 250,270 T420,230 T450,300 Z" fill="#f1f5f9"/>
+                    </svg>
+                    <!-- 修改為常駐顯示的漸層遮罩與說明文字 -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 pointer-events-none">
+                        <h4 class="text-white text-xl font-bold mb-2">雲端上的奇景</h4>
+                        <p class="text-gray-200 text-sm">在秋季清晨，城堡常常漂浮在雲海之上，宛如仙境。</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item rounded-xl overflow-hidden relative group h-80 fade-in bg-gray-100" style="transition-delay: 100ms;">
+                    <!-- AI Generated Vector: Castle Interior -->
+                    <svg viewBox="0 0 400 300" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#451a03" />
+                        <!-- Gothic Arches -->
+                        <path d="M 40 300 L 40 100 Q 200 -60 360 100 L 360 300" fill="none" stroke="#78350f" stroke-width="45" />
+                        <path d="M 90 300 L 90 120 Q 200 -10 310 120 L 310 300" fill="none" stroke="#92400e" stroke-width="25" />
+                        <!-- Stained Glass Window -->
+                        <path d="M 160 160 L 160 80 Q 200 20 240 80 L 240 160 Z" fill="#fcd34d" opacity="0.85" />
+                        <path d="M 180 160 L 180 80 Q 200 50 220 80 L 220 160 Z" fill="#3b82f6" opacity="0.75" />
+                        <!-- Chandelier Silhouette -->
+                        <rect x="198" y="0" width="4" height="60" fill="#1c1917" />
+                        <path d="M 180 60 L 220 60 L 210 80 L 190 80 Z" fill="#1c1917" />
+                        <!-- Light Rays -->
+                        <polygon points="200,80 -20,300 420,300" fill="#fef08a" opacity="0.15" />
+                        <!-- Floor -->
+                        <polygon points="0,260 400,260 400,300 0,300" fill="#292524" />
+                        <polygon points="200,260 0,300 400,300" fill="#1c1917" />
+                    </svg>
+                    <!-- 修改為常駐顯示的漸層遮罩與說明文字 -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 pointer-events-none">
+                        <h4 class="text-white text-xl font-bold mb-2">華麗的內部裝潢</h4>
+                        <p class="text-gray-200 text-sm">伯爵廳、圖書館及王室寶物館，展示了昔日皇室的奢華生活。</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item rounded-xl overflow-hidden relative group h-80 fade-in bg-gray-100" style="transition-delay: 200ms;">
+                    <!-- AI Generated Vector: Forest View -->
+                    <svg viewBox="0 0 400 300" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="forestSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#7dd3fc" />
+                                <stop offset="100%" stop-color="#e0f2fe" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#forestSky)" />
+                        <!-- Sun -->
+                        <circle cx="320" cy="80" r="30" fill="#fff" opacity="0.9"/>
+                        <!-- Far Mountains -->
+                        <path d="M-50,220 Q100,120 220,180 T450,140 L450,300 L-50,300 Z" fill="#94a3b8" />
+                        <path d="M-50,260 Q150,160 280,220 T450,180 L450,300 L-50,300 Z" fill="#64748b" />
+                        
+                        <!-- Dense Forest Pattern (Black Forest) -->
+                        <g fill="#064e3b">
+                            <!-- Left cluster -->
+                            <polygon points="10,300 40,200 70,300" />
+                            <polygon points="30,300 60,180 90,300" />
+                            <polygon points="60,300 90,210 120,300" />
+                            <!-- Center cluster -->
+                            <polygon points="140,300 170,160 200,300" />
+                            <polygon points="170,300 200,190 230,300" />
+                            <polygon points="210,300 240,150 270,300" />
+                            <!-- Right cluster -->
+                            <polygon points="280,300 310,200 340,300" />
+                            <polygon points="320,300 350,170 380,300" />
+                            <polygon points="360,300 390,210 420,300" />
+                        </g>
+                        <!-- Darker foreground trees -->
+                        <g fill="#022c22">
+                           <polygon points="-20,300 20,150 60,300" />
+                           <polygon points="80,300 120,130 160,300" />
+                           <polygon points="240,300 280,120 320,300" />
+                           <polygon points="360,300 400,140 440,300" />
+                        </g>
+                    </svg>
+                    <!-- 修改為常駐顯示的漸層遮罩與說明文字 -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6 pointer-events-none">
+                        <h4 class="text-white text-xl font-bold mb-2">遼闊的全景視野</h4>
+                        <p class="text-gray-200 text-sm">從城牆邊緣可以俯瞰廣闊的施瓦本汝拉山脈與遠處的黑森林。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick facts about the view -->
+            <div class="mt-16 bg-gray-50 rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100 fade-in flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0 md:mr-8 max-w-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3"><i class="fas fa-camera text-yellow-500 mr-2"></i> 最佳拍攝建議</h3>
+                    <p class="text-gray-600">若想拍攝如同童話般漂浮在雲海上的城堡全貌，建議前往對面的 <strong>Zeller Horn</strong> 觀景台。那裡是攝影愛好者捕捉霍亨索倫堡最經典角度的絕佳地點。</p>
+                </div>
+                <div class="flex-shrink-0">
+                    <span class="inline-block bg-yellow-500 text-white font-bold py-2 px-6 rounded-full text-sm uppercase tracking-wide">攝影秘境</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transport Section -->
+    <section id="transport" class="py-24 relative text-white overflow-hidden">
+        <!-- AI Generated Map/Tech Vector Background -->
+        <svg class="absolute inset-0 w-full h-full object-cover z-0" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="#0f172a" />
+            <!-- Topographic map lines -->
+            <g fill="none" stroke="#334155" stroke-width="2" opacity="0.5">
+                <path d="M-100,100 Q200,200 500,50 T1100,150" />
+                <path d="M-100,200 Q250,300 550,150 T1100,250" />
+                <path d="M-100,300 Q300,400 600,250 T1100,350" />
+                <path d="M-100,400 Q350,500 650,350 T1100,450" />
+                <path d="M-100,500 Q400,600 700,450 T1100,550" />
+            </g>
+            <!-- Route nodes representing journey -->
+            <path d="M 200 260 C 400 300, 600 200, 800 320" stroke="#eab308" stroke-width="3" stroke-dasharray="8,8" fill="none" opacity="0.6"/>
+            <circle cx="200" cy="260" r="8" fill="#eab308" opacity="0.8"/>
+            <circle cx="800" cy="320" r="12" fill="#eab308" opacity="0.9"/>
+            <!-- Target marker -->
+            <circle cx="800" cy="320" r="25" fill="none" stroke="#eab308" stroke-width="2" opacity="0.4" />
+        </svg>
+        <div class="absolute inset-0 bg-slate-900/70 z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-yellow-400 font-bold tracking-widest uppercase text-sm">How to get there</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 font-['Playfair_Display']">交通指南</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto mt-6 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Public Transport -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 fade-in hover:bg-white/15 transition-colors duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-yellow-500 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-train text-2xl text-gray-900"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">大眾運輸</h3>
+                    </div>
+                    <ul class="transport-list text-gray-200 space-y-3">
+                        <li><strong>起點：</strong> 從斯圖加特中央車站 (Stuttgart Hbf) 出發。</li>
+                        <li><strong>火車：</strong> 搭乘 IRE 或 RE 列車前往 <strong>黑興根 (Hechingen)</strong> 車站。車程約 1 小時。</li>
+                        <li><strong>接駁公車：</strong> 在黑興根車站外，轉乘 300 路公車（Burg Hohenzollern 方向）。</li>
+                        <li><strong>抵達：</strong> 公車會直接抵達城堡下方的停車場。</li>
+                        <li><strong>步行上山：</strong> 從停車場步行至城堡入口約需 20-30 分鐘，沿途需爬坡；也可選擇搭乘付費的城堡接駁車上山。</li>
+                    </ul>
+                </div>
+
+                <!-- Driving -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 fade-in hover:bg-white/15 transition-colors duration-300" style="transition-delay: 100ms;">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-yellow-500 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-car text-2xl text-gray-900"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">自行開車</h3>
+                    </div>
+                    <ul class="transport-list text-gray-200 space-y-3">
+                        <li><strong>導航地址：</strong> 輸入 "Burg Hohenzollern, 72379 Burg Hohenzollern"。</li>
+                        <li><strong>從斯圖加特：</strong> 沿 B27 公路向南行駛，往 Tübingen/Reutlingen/Hechingen 方向，車程約 45-60 分鐘。</li>
+                        <li><strong>停車資訊：</strong> 抵達黑興根附近後，沿著城堡指示牌行駛，將車停在 P1 或 P2 停車場（需收費）。</li>
+                        <li><strong>上山方式：</strong> 停車後，同樣可選擇步行約20分鐘或搭乘付費接駁車前往城堡大門。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Visitor Info Alert -->
+            <div class="mt-12 bg-yellow-500/20 border border-yellow-400 rounded-xl p-6 flex items-start fade-in">
+                <i class="fas fa-info-circle text-yellow-400 text-2xl mr-4 mt-1"></i>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-2">參觀小提醒</h4>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        建議提前在官方網站購買門票以節省排隊時間。城堡內部禁止拍照，但庭院和城牆區域可以自由拍攝。冬季前往時請注意保暖及道路結冰狀況。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-['Playfair_Display'] text-white mb-4">Burg Hohenzollern</h2>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                    <span class="sr-only">Facebook</span>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fab fa-instagram text-xl"></i>
+                    <span class="sr-only">Instagram</span>
+                </a>
+            </div>
+            <p class="text-sm">
+                &copy; 2026 霍亨索倫堡介紹網站。本網站為展示用途。圖片來源: AI 生成高畫質 SVG 向量圖。
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            const navBrand = document.getElementById('nav-brand');
+            const navLinks = [document.getElementById('nav-link-1'), document.getElementById('nav-link-2'), document.getElementById('nav-link-3')];
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white', 'shadow-md');
+                    navbar.classList.remove('bg-transparent');
+                    navBrand.classList.remove('text-white');
+                    navBrand.classList.add('text-gray-900');
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-white', 'hover:text-yellow-400');
+                        link.classList.add('text-gray-700', 'hover:text-yellow-600');
+                    });
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-gray-900');
+                } else {
+                    navbar.classList.remove('bg-white', 'shadow-md');
+                    navbar.classList.add('bg-transparent');
+                    navBrand.classList.add('text-white');
+                    navBrand.classList.remove('text-gray-900');
+                    navLinks.forEach(link => {
+                        link.classList.add('text-white', 'hover:text-yellow-400');
+                        link.classList.remove('text-gray-700', 'hover:text-yellow-600');
+                    });
+                    btn.classList.add('text-white');
+                    btn.classList.remove('text-gray-900');
+                }
+            });
+
+            // Intersection Observer for scroll animations (fade-in)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
